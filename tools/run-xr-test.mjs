@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Headless headset test: serves this repo, opens tools/xr-test.html (IWER as a Meta Quest 3) in headless Chrome,
 // runs the walkthrough for both robots and saves headset-view screenshots. No npm packages: Node 22+ and Chrome.
-//   node tools/run-xr-test.mjs [--out xr-test-output] [--kit humanoid|arm] [--chrome /path/to/chrome]
+//   node tools/run-xr-test.mjs [--out xr-test-output] [--kit humanoid|arm] [--chrome /path/to/chrome] [--cpu-throttle 6]
+// --cpu-throttle slows the page's CPU N times, to reproduce a slow CI runner locally.
 // Exit code 0 only if every check passes for every kit.
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
@@ -69,6 +70,7 @@ const shot = async name => {
   await writeFile(join(out, name + '.jpg'), Buffer.from(data, 'base64')); return name + '.jpg';
 };
 await cdp('Runtime.enable'); await cdp('Page.enable');
+if (arg('--cpu-throttle')) await cdp('Emulation.setCPUThrottlingRate', { rate: +arg('--cpu-throttle') });
 await cdp('Emulation.setDeviceMetricsOverride', { width: 1600, height: 900, deviceScaleFactor: 1, mobile: false });
 
 // ---- run

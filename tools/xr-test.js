@@ -37,7 +37,10 @@ export async function enter() {
   setHead();
   $('vr-button').click();
   await until(() => app().renderer.xr.isPresenting, 15000, 'the VR session to start');
-  await sleep(500);
+  // controllers join on the session's first frames: wait in frames, not milliseconds (CI renders slowly)
+  const sess = app().renderer.xr.getSession();
+  await until(() => sess.inputSources.length >= 2, 60000, 'both controllers to connect');
+  await frames(3);
   const ins = [...app().renderer.xr.getSession().inputSources].map(s => `${s.handedness}:${s.profiles[0]}`);
   return { presenting: true, label: $('vr-button').textContent, inputs: ins, hudOpacity: $('hud').style.opacity };
 }
@@ -87,6 +90,24 @@ export async function aimAtButton(label, h = 'right') {
 export async function stick(h, x, y, ms) {
   hand(h).updateAxes('thumbstick', x, y); await sleep(ms);
   hand(h).updateAxes('thumbstick', 0, 0); await sleep(100);
+}
+// Hold the stick over for a number of turning frames and record, each XR frame after the app's own update,
+// how far the robot turned and the app time that frame advanced. Frame-based, so CI speed does not matter.
+export async function stickTurn(h = 'right', x = 1, turningFrames = 8) {
+  const sess = app().renderer.xr.getSession(), rec = [];
+  let last = app().S.yaw, on = true;
+  const tick = () => { if (!on) return; const y = app().S.yaw; rec.push({ d: y - last, dt: app().frameDt() }); last = y; sess.requestAnimationFrame(tick); };
+  sess.requestAnimationFrame(tick);
+  hand(h).updateAxes('thumbstick', x, 0);
+  await until(() => rec.filter(r => r.d !== 0).length >= turningFrames, 120000, turningFrames + ' turning frames');
+  hand(h).updateAxes('thumbstick', 0, 0);
+  const n = rec.length; await until(() => rec.length >= n + 3, 20000, 'frames after release');
+  on = false;
+  const turning = rec.slice(0, n).filter(r => r.d !== 0), after = rec.slice(n + 1);
+  const rates = turning.map(r => r.d / r.dt);
+  return { frames: turning.length, rates: rates.map(r => +r.toFixed(4)), expected: -x * app().TURN_RATE,
+    total: +turning.reduce((a, r) => a + r.d, 0).toFixed(4), appTime: +turning.reduce((a, r) => a + r.dt, 0).toFixed(4),
+    stopsOnRelease: after.every(r => r.d === 0) };
 }
 
 // ---- what the user sees for the current step
@@ -154,8 +175,11 @@ export async function run({ kit = 'humanoid', daedalus = null } = {}) {
     ok('A / B buttons step forward and back', afterA === 1 && afterB === 0, { afterA, afterB });
 
     // moving: the app has no teleport; the right stick turns the build in front of you, "Reset view" puts it back
-    const yaw0 = app().S.yaw; await stick('right', 1, 0, 600); const yaw1 = app().S.yaw;
-    ok('right stick turns the robot', Math.abs(yaw1 - yaw0) > 0.3, { yaw0, yaw1 });
+    // full right on the right stick: every turning frame must turn at -TURN_RATE rad per second of app time
+    // (so the turn does not depend on frame rate), clockwise from above, and stop when the stick is let go
+    const t = await stickTurn('right', 1, 8);
+    ok('right stick turns the robot at a steady rate, and stops on release',
+      t.frames >= 8 && t.rates.every(r => Math.abs(r - t.expected) < 1e-6 * Math.max(1, Math.abs(t.expected)) + 1e-3) && t.stopsOnRelease, t);
     await clickButton('Reset view', 'right');
     ok('"Reset view" button', Math.abs(app().S.yaw) < 1e-6, { yaw: app().S.yaw });
     await clickButton('Close-up: off', 'right'); await sleep(1200);
