@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daedalus VR build</title>
+<meta name="description" content="Step-by-step VR assembly of the Daedalus streamlined humanoid, for Meta Quest and desktop browsers.">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1a222b; font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; color: #eef3f7; }
+  canvas { display: block; }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; font-size: 18px; color: #9fb0bf; pointer-events: none; }
+  #hud { display: none; position: fixed; left: 16px; top: 16px; width: min(420px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto;
+         background: rgba(14, 20, 27, 0.88); border: 1px solid rgba(127, 227, 230, 0.3); border-radius: 14px; padding: 16px 18px; box-sizing: border-box;
+         transition: opacity .3s; backdrop-filter: blur(6px); }
+  #hud .brand { font-size: 11px; letter-spacing: .12em; color: #7fe3e6; font-weight: 600; }
+  #h-chapter { margin-top: 10px; font-size: 13px; color: #c9d4dd; }
+  #h-title { margin: 4px 0 8px; font-size: 22px; font-weight: 700; line-height: 1.2; }
+  #h-text { font-size: 14px; line-height: 1.45; color: #dfe7ee; }
+  #h-screws { margin-top: 10px; font-size: 13px; line-height: 1.5; color: #ffb35c; }
+  #h-check { margin-top: 8px; font-size: 13px; color: #8ee6a0; }
+  #h-status { margin-top: 12px; font-size: 13px; font-weight: 600; color: #7fe3e6; min-height: 1.2em; }
+  .bar { height: 7px; background: rgba(255,255,255,.12); border-radius: 4px; margin-top: 6px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: #0aa0a4; border-radius: 4px; }
+  .bar.build > div { background: #ff9f43; }
+  .row { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  button, select { font: inherit; font-size: 13px; background: #1d2630; color: #f2f6f9; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+  button:hover { border-color: #7fe3e6; }
+  select { width: 100%; margin-top: 10px; }
+  .hint { margin-top: 10px; font-size: 11.5px; color: #8796a4; line-height: 1.45; }
+  #vr-button { font-family: inherit !important; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="loading">Loading the robot…</div>
+<div id="hud">
+  <div class="brand">DAEDALUS · STREAMLINED HUMANOID · VR BUILD</div>
+  <div id="h-chapter"></div>
+  <div id="h-title"></div>
+  <div id="h-text"></div>
+  <div id="h-screws"></div>
+  <div id="h-check"></div>
+  <div id="h-status"></div>
+  <div class="bar"><div id="h-bar"></div></div>
+  <div class="bar build"><div id="h-build"></div></div>
+  <div class="row">
+    <button id="d-prev">◀ Prev</button><button id="d-play">▶ Play</button><button id="d-next">Next ▶</button><button id="d-replay">↺ Step</button>
+  </div>
+  <div class="row">
+    <button id="d-all">Watch whole build</button><button id="d-mode">Mode: Watch</button><button id="d-close">Close-up: off</button><button id="d-speed">Speed 1×</button>
+  </div>
+  <select id="d-step" aria-label="Jump to step"></select>
+  <div class="hint">On a Meta Quest: open this page in the Quest browser and press <b>Enter VR</b>.
+    Point and pull the trigger on the panel buttons. Right stick turns the robot. A / B: next / previous step. X: play or pause. Y: close-up.
+    In <i>Do it yourself</i> mode, grab the glowing part with trigger or grip and push it home: the controller hums louder as it gets close and knocks when it seats.
+    On a computer: drag to orbit, scroll to zoom, ← → for steps, space to play.</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
