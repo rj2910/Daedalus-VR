@@ -28,6 +28,18 @@
   select { width: 100%; margin-top: 10px; }
   .hint { margin-top: 10px; font-size: 11.5px; color: #8796a4; line-height: 1.45; }
   #vr-button { font-family: inherit !important; }
+  .kits button.on { background: #0aa0a4; color: #fff; }
+  .draft { color: #ffd166; font-size: 12px; margin: 4px 0 6px; }
+  #welcome { position: fixed; inset: 0; display: none; place-items: center; background: radial-gradient(ellipse at center, rgba(10,16,22,.35), rgba(10,16,22,.75)); z-index: 5; }
+  #welcome .card { width: min(520px, calc(100vw - 40px)); background: rgba(14,20,27,.92); border: 1px solid rgba(127,227,230,.35); border-radius: 18px; padding: 28px 30px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  #welcome h1 { margin: 6px 0 10px; font-size: 28px; line-height: 1.2; }
+  #welcome p { margin: 0 0 18px; color: #c9d4dd; font-size: 15px; line-height: 1.5; }
+  #welcome .go { font-size: 17px; font-weight: 600; padding: 12px 26px; background: #0aa0a4; border-color: #0aa0a4; border-radius: 12px; }
+  #welcome .alt { margin-top: 14px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  #welcome small { display: block; margin-top: 16px; color: #8796a4; font-size: 12px; }
+  #hud .min { position: absolute; right: 10px; top: 10px; padding: 3px 9px; font-size: 12px; }
+  #hud.mini .full { display: none; }
+  .credits { margin-top: 8px; font-size: 11px; opacity: .6; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -37,29 +49,41 @@
 </script>
 </head>
 <body>
-<div id="loading">Loading the robot…</div>
+<div id="loading">Setting up the workshop…</div>
+<div id="welcome"><div class="card">
+  <div class="brand" style="font-size:12px;letter-spacing:.14em;color:#7fe3e6;font-weight:600">DAEDALUS · VR BUILD</div>
+  <h1>Watch the robot come together</h1>
+  <p>Maya and Grace build the robot in front of you, part by part, and explain each step as they go. Sound on for the best experience.</p>
+  <button class="go" id="w-start">▶ Start the guided build</button>
+  <div class="alt"><button id="w-arm">Tabletop arm instead</button><button id="w-browse">Browse the steps myself</button></div>
+  <small>On a Meta Quest, open this page in the Quest browser and press <b>Enter VR</b>.</small>
+</div></div>
 <div id="hud">
-  <div class="brand">DAEDALUS · STREAMLINED HUMANOID · VR BUILD</div>
+  <button class="min" id="d-min" title="Show less">–</button>
+  <div class="row kits full"><button id="d-kit-h">Streamlined humanoid</button><button id="d-kit-a">Tabletop arm</button></div>
+  <div class="brand" id="h-brand">DAEDALUS · VR BUILD</div>
+  <div id="h-draft" class="draft" style="display:none">Draft order: the Tabletop arm has no official step guide yet, so this order is worked out from its parts and wiring list.</div>
   <div id="h-chapter"></div>
   <div id="h-title"></div>
-  <div id="h-text"></div>
-  <div id="h-screws"></div>
-  <div id="h-check"></div>
+  <div id="h-text" class="full"></div>
+  <div id="h-screws" class="full"></div>
+  <div id="h-check" class="full"></div>
   <div id="h-status"></div>
   <div class="bar"><div id="h-bar"></div></div>
   <div class="bar build"><div id="h-build"></div></div>
   <div class="row">
     <button id="d-prev">◀ Prev</button><button id="d-play">▶ Play</button><button id="d-next">Next ▶</button><button id="d-replay">↺ Step</button>
   </div>
-  <div class="row">
-    <button id="d-all">Watch whole build</button><button id="d-mode">Mode: Watch</button><button id="d-close">Close-up: off</button><button id="d-speed">Speed 1×</button>
+  <div class="row full">
+    <button id="d-all">Watch whole build</button><button id="d-mode">Mode: Watch</button><button id="d-close">Close-up: off</button><button id="d-speed">Speed 1×</button><button id="d-voice">Voice: on</button>
   </div>
-  <select id="d-step" aria-label="Jump to step"></select>
-  <div class="hint">On a Meta Quest: open this page in the Quest browser and press <b>Enter VR</b>.
+  <select id="d-step" class="full" aria-label="Jump to step"></select>
+  <div class="hint full">On a Meta Quest: open this page in the Quest browser and press <b>Enter VR</b>.
     Point and pull the trigger on the panel buttons. Right stick turns the robot. A / B: next / previous step. X: play or pause. Y: close-up.
     In <i>Do it yourself</i> mode, grab the glowing part with trigger or grip and push it home: the controller hums louder as it gets close and knocks when it seats.
-    On a computer: drag to orbit, scroll to zoom, ← → for steps, space to play.</div>
+    On a computer: drag to orbit, scroll to zoom, ← → for steps, space to play. Turn your sound on: Maya and Grace talk you through every step.</div>
+  <div class="credits full">Technicians: Microsoft Rocketbox avatars (MIT). Voices: Kokoro TTS (Apache-2.0).</div>
 </div>
-<script type="module" src="./src/main.js"></script>
+<script type="module" src="./src/main.js?v=20261222d"></script>
 </body>
 </html>

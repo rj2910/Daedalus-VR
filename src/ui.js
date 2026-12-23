@@ -72,7 +72,7 @@ export class InfoPanel extends CanvasPlane {
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     let y = P + 18;
     ctx.fillStyle = '#7fe3e6'; ctx.font = `600 22px ${FONT}`;
-    ctx.fillText('DAEDALUS · STREAMLINED HUMANOID · VR BUILD', P, y);
+    ctx.fillText(info.brand || 'DAEDALUS · VR BUILD', P, y);
     ctx.textAlign = 'right'; ctx.fillStyle = '#9fb0bf';
     ctx.fillText(info.mode, W - P, y);
     ctx.textAlign = 'left';
@@ -93,6 +93,7 @@ export class InfoPanel extends CanvasPlane {
       y += 8;
     }
     ctx.fillStyle = '#8ee6a0'; ctx.font = `500 27px ${FONT}`;
+    if (info.draft) { ctx.fillStyle = '#ffd166'; ctx.fillText('Draft order: the arm has no official step guide yet', P, y); y += 36; ctx.fillStyle = '#8ee6a0'; }
     for (const l of wrap(ctx, '✓ Check: ' + info.check, W - 2 * P).slice(0, 3)) { ctx.fillText(l, P, y); y += 36; }
 
     // status line and progress bars at the bottom
@@ -104,7 +105,7 @@ export class InfoPanel extends CanvasPlane {
     ctx.fillStyle = 'rgba(255,255,255,0.12)'; rounded(ctx, P, by + 52, W - 2 * P, 8, 4); ctx.fill();
     ctx.fillStyle = '#ff9f43'; rounded(ctx, P, by + 52, Math.max(8, (W - 2 * P) * info.buildFrac), 8, 4); ctx.fill();
     ctx.fillStyle = '#9fb0bf'; ctx.font = `500 21px ${FONT}`;
-    ctx.fillText(`Whole build: ${Math.round(info.buildFrac * 100)}%   ·   screws in so far: ${info.screwsDone} of 637`, P, by + 90);
+    ctx.fillText(`Whole build: ${Math.round(info.buildFrac * 100)}%   ·   screws in so far: ${info.screwsDone} of ${info.screwsTotal}`, P, by + 90);
     this.tex.needsUpdate = true;
   }
 }

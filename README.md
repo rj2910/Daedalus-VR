@@ -4,15 +4,25 @@ Step-by-step assembly of the **Daedalus streamlined humanoid** in virtual realit
 
 **Open it:** https://rj2910.github.io/Daedalus-VR/ — in the Quest browser, press **Enter VR**.
 
-It turns the 44 steps of the [Daedalus build guide](https://rj2910.github.io/Daedalus/build) into a 3D workshop you stand in:
+It turns the build into a workshop you stand in, where two technicians, **Maya** and **Grace**, build the robot in front of you and talk you through every step.
 
-- **The real CAD parts.** The robot is the Daedalus `humanoid_streamlined.glb`. Every one of its 203 parts goes in at its step, moving along the same direction the Daedalus fit check tested (`tools/assembly/steps.py`). Parts of the current step glow teal.
-- **People doing the work.** Two technicians stand at the robot, walk to each job, reach for each part, carry it into place, and drive the screws with a hexagon key. Left and right twins are fitted at the same time, one per technician.
-- **Every screw.** All 637 screws appear at their real holes, spin in, and are counted on the panel. Size, key and torque for each step are shown.
-- **Feel it.** On Quest controllers you feel a knock when a part seats (stronger for heavy sub-assemblies), a tick for each screw, and a click on buttons.
-- **Do it yourself.** Switch the mode, and the build stops at each part: grab it (trigger or grip), push it home. The controller hums louder as the part gets close to its place and knocks when it seats.
-- **Close-up.** Brings the current work to chest height and magnifies it up to 3.5×, with the technicians shown as see-through hands, so small parts like the wrist and palm are clear.
-- **Whole build or one step.** Play the full build end to end, jump by chapter (Legs, Hips, Waist, Torso, Arms, Hands, Head), or replay one step at 0.5×, 1× or 2×.
+Two robots:
+
+- **Streamlined humanoid**: all 44 steps of the [Daedalus build guide](https://rj2910.github.io/Daedalus/build), 203 parts, 637 screws.
+- **Tabletop arm**: 11 steps, 13 parts. *Draft order*: the arm has no official step guide yet, so the order is worked out from its parts and wiring list. The app says so on screen.
+
+What you see:
+
+- **A real workflow, nothing floating.** Sub-assemblies are built on the workbench (tall ones on the low table), held by adjustable stands. Parts are fetched on a parts trolley, picked up, carried by hand, and fitted. Finished sub-assemblies are carried to the robot, which hangs from a hoist (the humanoid) or sits on its own table (the arm).
+- **The real CAD parts.** Each part goes in along the direction the Daedalus fit check tested. Parts of the current step glow teal.
+- **Two people who move like people.** Rigged, animated technicians (walk, crouch, work at a table, talk, cheer), with arms reaching to the actual part, heads that turn to the work, blinking and lip-sync. They walk around the robot, the furniture and each other, and never through you.
+- **Voice.** Every step is narrated by Maya and Grace, and every step ends with a short check. Voice can be turned off.
+- **Every screw.** Screws appear at their real holes, spin in, and are counted. Size, key and torque are shown.
+- **Quiet.** No background noise: just the voices, a soft knock when a part seats and a light tick for screws.
+- **Feel it.** On Quest controllers you feel a knock when a part seats, a tick for each screw, and a click on buttons.
+- **Do it yourself.** Switch the mode, and the build stops at each part: grab it, push it home. The controller hums louder as the part nears its place.
+- **Close-up.** Brings the current work to chest height and magnifies it, for small parts like the wrist and palm.
+- **Whole build or one step.** Play the whole build, jump by chapter, or replay one step at 0.5×, 1× or 2×.
 
 ## Controls
 
@@ -34,7 +44,11 @@ On a computer: drag to orbit, scroll to zoom, ← → for steps, space to play, 
 
 - Plain WebXR with [three.js](https://threejs.org) r188 (vendored in `vendor/three`, MIT licence). No build step: it's static files.
 - `assets/steps.json` is generated from the Daedalus repo: the step text and screws from `portal/src/data/assembly.json`, the order of parts and their directions from `tools/assembly/steps.py` and `guide.py`, and screw positions from `tools/assembly/screws.json`.
-- The technicians are drawn from simple shapes, with two-bone IK for arms and legs (`src/worker.js`).
+- `assets/arm/steps.json` is the draft step list for the Tabletop arm; its model is the Daedalus `arm.glb`.
+- The technicians are [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) avatars (MIT licence, see `assets/people/LICENSE-Rocketbox.md`), converted to glTF with their animations retargeted in Blender (`tools/convert_avatar.py`). Arm reach is two-bone IK on top of the animation (`src/avatar.js`).
+- The voices are generated with [Kokoro TTS](https://github.com/hexgrad/kokoro) (Apache-2.0): voice `af_heart` for Maya and `bf_emma` for Grace.
+- Every step's choreography is planned ahead: where each sub-assembly sits, who carries what, and walking routes around obstacles (`src/main.js`). `tools/qa-check.js` checks it: in the browser console, `(await import('./tools/qa-check.js')).run()` lists any place where the two technicians come closer than 0.5 m, move faster than a walk, or step into furniture or the viewer's space. It reports nothing for both robots.
+- The whole download is about 30 MB (the two avatars are 13 MB of it).
 
 ## Run it locally
 
@@ -42,7 +56,7 @@ On a computer: drag to orbit, scroll to zoom, ← → for steps, space to play, 
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. To test on a Quest over your network, WebXR needs HTTPS: use the GitHub Pages link, or a tunnel.
+Then open http://localhost:8000 (add `?kit=arm` for the Tabletop arm). To test on a Quest over your network, WebXR needs HTTPS: use the GitHub Pages link, or a tunnel.
 
 ## Limits, the same as the build guide's
 
