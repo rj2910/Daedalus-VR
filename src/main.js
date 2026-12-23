@@ -1081,6 +1081,7 @@ renderer.domElement.addEventListener('pointerdown', e => {
   const names = S.waitingDo.act.info[S.waitingDo.side].names;
   if (ray.intersectObjects(names.flatMap(n => parts.get(n).meshes), false)[0]) { S.waitingDo = null; S.playing = true; sound.resumeVoices(S.speed); }
 });
+const TURN_RATE = 1.6;   // right stick fully over turns the robot 1.6 rad per second of app time
 function pollGamepads(dt) {
   for (const c of ctrls) {
     const src = c.userData.source; if (!src || !src.gamepad) continue;
@@ -1090,7 +1091,7 @@ function pollGamepads(dt) {
     if (pressed(5)) { if (src.handedness === 'right') go(S.step - 1); else setClose(!S.close); }
     if (pressed(3)) setMode(S.mode === 'watch' ? 'do' : 'watch');
     const ax = gp.axes[2] || 0;
-    if (Math.abs(ax) > 0.25) S.yaw -= ax * dt * 1.6;
+    if (Math.abs(ax) > 0.25) S.yaw -= ax * dt * TURN_RATE;
     c.userData.prevButtons = gp.buttons.map(b => b.pressed);
   }
 }
@@ -1166,4 +1167,4 @@ document.body.appendChild(vrb);
 renderer.xr.addEventListener('sessionstart', () => { sound.unlock(); document.getElementById('hud').style.opacity = 0; });
 renderer.xr.addEventListener('sessionend', () => { document.getElementById('hud').style.opacity = 1; });
 
-window.__app = { S, go, apply: p => apply(p), trackAt, posAt, route, obstacles: () => OBS, BENCH, CART, STEPS: () => STEPS, TL: () => TL, parts: () => parts, camera, orbit, setClose, setMode, groupInfo: () => groupInfo, avatars: () => avatars, sound, loadKit };
+window.__app = { S, go, apply: p => apply(p), trackAt, posAt, route, obstacles: () => OBS, BENCH, CART, STEPS: () => STEPS, TL: () => TL, parts: () => parts, camera, orbit, setClose, setMode, groupInfo: () => groupInfo, avatars: () => avatars, sound, loadKit, renderer, buttons, panel, ctrls, TURN_RATE, frameDt: () => frameDt };

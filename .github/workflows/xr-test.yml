@@ -1,0 +1,30 @@
+name: headset test
+# Emulated Meta Quest 3 (IWER, vendored in vendor/iwer) drives the app in headless Chrome:
+# enter VR, look around, point and select through every step forward and back with both controllers,
+# turn the robot, close-up, exit VR, no console errors, step text against the pinned Daedalus commit.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  xr-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: static checks (live page never loads IWER, vendored file matches its checksum)
+        run: node tools/check-xr-test.mjs
+      - name: headset walkthrough, both robots
+        run: node tools/run-xr-test.mjs --chrome "$(command -v google-chrome || command -v google-chrome-stable)" --out xr-test-output
+      - name: keep the report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xr-test-output
+          path: xr-test-output
