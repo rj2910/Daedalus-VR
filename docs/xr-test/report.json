@@ -1,0 +1,250 @@
+{
+  "iwer": "2.10.0",
+  "device": "Meta Quest 3, two Touch Plus controllers",
+  "daedalusCommit": "ff84247ca964089d0ffaad6cd1e859b649bbab5d",
+  "kits": [
+    {
+      "kit": "humanoid",
+      "ok": true,
+      "checks": [
+        {
+          "name": "step data loaded",
+          "pass": true,
+          "detail": {
+            "app": 44,
+            "file": 44
+          }
+        },
+        {
+          "name": "VR session starts",
+          "pass": true,
+          "detail": {
+            "presenting": true,
+            "label": "EXIT VR",
+            "inputs": [
+              "left:meta-quest-touch-plus",
+              "right:meta-quest-touch-plus"
+            ],
+            "hudOpacity": "0"
+          }
+        },
+        {
+          "name": "both Quest controllers connected",
+          "pass": true,
+          "detail": [
+            "left:meta-quest-touch-plus",
+            "right:meta-quest-touch-plus"
+          ]
+        },
+        {
+          "name": "desktop HUD hidden in VR",
+          "pass": true,
+          "detail": "0"
+        },
+        {
+          "name": "head turns move the XR camera",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "forward through all 44 steps with the right controller",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "back to step 1 with the left controller",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "A / B buttons step forward and back",
+          "pass": true,
+          "detail": {
+            "afterA": 1,
+            "afterB": 0
+          }
+        },
+        {
+          "name": "right stick turns the robot",
+          "pass": true,
+          "detail": {
+            "yaw0": 0,
+            "yaw1": -0.4000000000000001
+          }
+        },
+        {
+          "name": "\"Reset view\" button",
+          "pass": true,
+          "detail": {
+            "yaw": 0
+          }
+        },
+        {
+          "name": "close-up on and off",
+          "pass": true,
+          "detail": {
+            "closeOn": true
+          }
+        },
+        {
+          "name": "VR session ends, desktop HUD back",
+          "pass": true,
+          "detail": {
+            "presenting": false,
+            "label": "ENTER VR",
+            "hudOpacity": "1"
+          }
+        },
+        {
+          "name": "step text matches the Daedalus step data",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no console errors",
+          "pass": true,
+          "detail": []
+        }
+      ],
+      "problems": [],
+      "screenshots": [
+        "humanoid-step01-greeting.jpg",
+        "humanoid-panel-pointing.jpg",
+        "humanoid-step23-midway.jpg",
+        "humanoid-step44-last.jpg",
+        "humanoid-closeup.jpg"
+      ]
+    },
+    {
+      "kit": "arm",
+      "ok": true,
+      "checks": [
+        {
+          "name": "step data loaded",
+          "pass": true,
+          "detail": {
+            "app": 11,
+            "file": 11
+          }
+        },
+        {
+          "name": "VR session starts",
+          "pass": true,
+          "detail": {
+            "presenting": true,
+            "label": "EXIT VR",
+            "inputs": [
+              "left:meta-quest-touch-plus",
+              "right:meta-quest-touch-plus"
+            ],
+            "hudOpacity": "0"
+          }
+        },
+        {
+          "name": "both Quest controllers connected",
+          "pass": true,
+          "detail": [
+            "left:meta-quest-touch-plus",
+            "right:meta-quest-touch-plus"
+          ]
+        },
+        {
+          "name": "desktop HUD hidden in VR",
+          "pass": true,
+          "detail": "0"
+        },
+        {
+          "name": "head turns move the XR camera",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "forward through all 11 steps with the right controller",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "back to step 1 with the left controller",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "A / B buttons step forward and back",
+          "pass": true,
+          "detail": {
+            "afterA": 1,
+            "afterB": 0
+          }
+        },
+        {
+          "name": "right stick turns the robot",
+          "pass": true,
+          "detail": {
+            "yaw0": 0,
+            "yaw1": -0.4800000000000001
+          }
+        },
+        {
+          "name": "\"Reset view\" button",
+          "pass": true,
+          "detail": {
+            "yaw": 0
+          }
+        },
+        {
+          "name": "close-up on and off",
+          "pass": true,
+          "detail": {
+            "closeOn": true
+          }
+        },
+        {
+          "name": "VR session ends, desktop HUD back",
+          "pass": true,
+          "detail": {
+            "presenting": false,
+            "label": "ENTER VR",
+            "hudOpacity": "1"
+          }
+        },
+        {
+          "name": "no console errors",
+          "pass": true,
+          "detail": []
+        }
+      ],
+      "problems": [],
+      "screenshots": [
+        "arm-step01-greeting.jpg",
+        "arm-panel-pointing.jpg",
+        "arm-step06-midway.jpg",
+        "arm-step11-last.jpg",
+        "arm-closeup.jpg"
+      ]
+    }
+  ],
+  "live": {
+    "ok": true,
+    "iwerUrls": [],
+    "device": "undefined",
+    "driver": "undefined",
+    "vrButton": "VR NOT SUPPORTED"
+  },
+  "consoleErrorsAndWarnings": [
+    "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+    "warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.",
+    "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+    "warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.",
+    "warning: Could not find menu_pressed_min in the model",
+    "warning: THREE.WebGLRenderer: Can't change size while VR device is presenting.",
+    "warning: Could not find menu_pressed_min in the model",
+    "warning: THREE.WebGLRenderer: Can't change size while VR device is presenting.",
+    "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+    "warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.",
+    "warning: Could not find menu_pressed_min in the model",
+    "warning: THREE.WebGLRenderer: Can't change size while VR device is presenting.",
+    "warning: Could not find menu_pressed_min in the model",
+    "warning: THREE.WebGLRenderer: Can't change size while VR device is presenting."
+  ],
+  "ok": true
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Test only. Not linked from the app. Loads Meta's WebXR emulator (IWER) as a Quest 3, then the real app. -->
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Daedalus VR · headset test (IWER)</title>
+<!-- Must match index.html's import map: tools/check-xr-test.mjs checks it. -->
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<script>
+  // Collect every error the page raises, for the test report.
+  window.__errors = [];
+  const ce = console.error.bind(console);
+  console.error = (...a) => { window.__errors.push(a.map(String).join(' ')); ce(...a); };
+  addEventListener('error', e => window.__errors.push('error: ' + (e.message || e.target && (e.target.src || e.target.href))), true);
+  addEventListener('unhandledrejection', e => window.__errors.push('unhandled rejection: ' + (e.reason && (e.reason.stack || e.reason))));
+</script>
+<script type="module">
+  // 1. Install the emulated Quest 3 with both Touch Plus controllers before the app asks for navigator.xr.
+  import { XRDevice, metaQuest3 } from './vendor/iwer/iwer.module.js';
+  const device = new XRDevice(metaQuest3);
+  device.installRuntime({ forceInstall: true });   // desktop Chrome has a navigator.xr of its own, with no headset behind it
+  device.stereoEnabled = true;
+  window.__xrDevice = device;
+
+  // 2. Take the page itself (styles and DOM) from the live index.html, so the test never drifts from it.
+  const html = await (await fetch('index.html', { cache: 'no-store' })).text();
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  for (const s of doc.head.querySelectorAll('style')) document.head.appendChild(document.importNode(s, true));
+  const entry = doc.querySelector('script[type="module"][src]');
+  entry.remove();
+  for (const n of [...doc.body.childNodes]) document.body.appendChild(document.importNode(n, true));
+  const tag = document.createElement('div');
+  tag.textContent = 'TEST · emulated Meta Quest 3 (IWER ' + (device.version || '2.10.0') + ')';
+  tag.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:9;font:600 11px sans-serif;color:#ffd166;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:6px;pointer-events:none';
+  document.body.appendChild(tag);
+
+  // 3. Only now load the app, then the test driver.
+  await import(entry.getAttribute('src'));
+  window.__xrTest = await import('./tools/xr-test.js');
+</script>
+</body>
+</html>

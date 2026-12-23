@@ -58,6 +58,28 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000 (add `?kit=arm` for the Tabletop arm). To test on a Quest over your network, WebXR needs HTTPS: use the GitHub Pages link, or a tunnel.
 
+## Headset test (emulated Quest 3)
+
+`tools/xr-test.html` loads Meta's WebXR emulator, [IWER](https://github.com/meta-quest/immersive-web-emulation-runtime) 2.10.0 (MIT, vendored in `vendor/iwer/` with its checksum), as a Meta Quest 3 with both Touch Plus controllers, and only then loads the real app. The live `index.html` never loads it.
+
+The walkthrough does the following for each robot:
+- enters VR and turns the head;
+- points the right controller at **Next ▶** and pulls the trigger through every step, then the left controller at **◀ Prev** all the way back;
+- presses A and B;
+- turns the robot with the right stick, then uses **Reset view** and close-up;
+- exits VR.
+
+At every step it checks that the text shown matches the step data, and for the humanoid it compares the text with the pinned Daedalus commit in `tools/run-xr-test.mjs`. It also fails on any console error.
+
+```bash
+node tools/check-xr-test.mjs        # static checks: the live page never loads IWER, vendored file matches its checksum
+node tools/run-xr-test.mjs          # headless Chrome, both robots, ~7 min; report and headset screenshots in xr-test-output/
+```
+
+It needs Node 22+ and Chrome, and no npm packages. GitHub Actions runs both on every pull request (`.github/workflows/xr-test.yml`). By hand: open http://localhost:8000/tools/xr-test.html, then run `await __xrTest.run({ kit: 'humanoid' })` in the console.
+
+The app has no teleport or free walking. You stand at the build, and the right stick turns the robot in front of you.
+
 ## Limits, the same as the build guide's
 
 No robot has been built from this guide yet. Fingers are shown in place only; cables, covers, battery straps and board screws are not drawn, so they are not in the steps. The finger idler pins and spools in the latest step list are not in the published 3D model yet, so they don't appear.

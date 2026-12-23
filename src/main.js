@@ -1166,4 +1166,4 @@ document.body.appendChild(vrb);
 renderer.xr.addEventListener('sessionstart', () => { sound.unlock(); document.getElementById('hud').style.opacity = 0; });
 renderer.xr.addEventListener('sessionend', () => { document.getElementById('hud').style.opacity = 1; });
 
-window.__app = { S, go, apply: p => apply(p), trackAt, posAt, route, obstacles: () => OBS, BENCH, CART, STEPS: () => STEPS, TL: () => TL, parts: () => parts, camera, orbit, setClose, setMode, groupInfo: () => groupInfo, avatars: () => avatars, sound, loadKit };
+window.__app = { S, go, apply: p => apply(p), trackAt, posAt, route, obstacles: () => OBS, BENCH, CART, STEPS: () => STEPS, TL: () => TL, parts: () => parts, camera, orbit, setClose, setMode, groupInfo: () => groupInfo, avatars: () => avatars, sound, loadKit, renderer, buttons, panel, ctrls };
