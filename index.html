@@ -39,6 +39,9 @@
   #welcome small { display: block; margin-top: 16px; color: #8796a4; font-size: 12px; }
   #hud .min { position: absolute; right: 10px; top: 10px; padding: 3px 9px; font-size: 12px; }
   #hud.mini .full { display: none; }
+  .guide-link { color: #7fe3e6; text-decoration: none; font-size: 13px; }
+  .guide-link:hover { text-decoration: underline; }
+  #hud .guide-link { display: inline-block; margin-top: 10px; }
   .credits { margin-top: 8px; font-size: 11px; opacity: .6; }
 </style>
 <script type="importmap">
@@ -56,6 +59,7 @@
   <p>Maya and Grace build the robot in front of you, part by part, and explain each step as they go. Sound on for the best experience.</p>
   <button class="go" id="w-start">▶ Start the guided build</button>
   <div class="alt"><button id="w-arm">Tabletop arm instead</button><button id="w-browse">Browse the steps myself</button></div>
+  <div style="margin-top:14px"><a class="guide-link" id="w-guide" href="https://rj2910.github.io/Daedalus/build">← Back to the Daedalus build guide</a></div>
   <small>On a Meta Quest, open this page in the Quest browser and press <b>Enter VR</b>.</small>
 </div></div>
 <div id="hud">
@@ -82,8 +86,9 @@
     Point and pull the trigger on the panel buttons. Right stick turns the robot. A / B: next / previous step. X: play or pause. Y: close-up.
     In <i>Do it yourself</i> mode, grab the glowing part with trigger or grip and push it home: the controller hums louder as it gets close and knocks when it seats.
     On a computer: drag to orbit, scroll to zoom, ← → for steps, space to play. Turn your sound on: Maya and Grace talk you through every step.</div>
+  <a class="guide-link" id="h-guide" href="https://rj2910.github.io/Daedalus/build">← Daedalus build guide: steps, screws and parts list</a>
   <div class="credits full">Technicians: Microsoft Rocketbox avatars (MIT). Voices: Kokoro TTS (Apache-2.0).</div>
 </div>
-<script type="module" src="./src/main.js?v=20261222d"></script>
+<script type="module" src="./src/main.js?v=20261222e"></script>
 </body>
 </html>

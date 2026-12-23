@@ -20,7 +20,7 @@ const KITS = {
     chapters: ['Base', 'Shoulder', 'Arm', 'Gripper', 'Wiring'], short: ['Base', 'Shoulder', 'Arm', 'Gripper', 'Wiring'], draft: true },
 };
 const ROBOT_Z = -1.25;
-const BUILD = '20261222d';           // cache-buster: bump when assets change
+const BUILD = '20261222e';           // cache-buster: bump when assets change
 const asset = u => u + (u.includes('?') ? '&' : '?') + 'v=' + BUILD;
 const SCREW_COLOR = new THREE.Color(0xff8a1f), SCREW_DARK = new THREE.Color(0x24272b);
 const TEAL = new THREE.Color(0x0aa0a4);
@@ -927,6 +927,7 @@ function refreshUI() {
   drawPanel(); drawMonitor();
   const $ = id => document.getElementById(id);
   $('h-brand').textContent = `DAEDALUS · ${KIT.brand} · VR BUILD`;
+  for (const id of ['h-guide', 'w-guide']) $(id).href = 'https://rj2910.github.io/Daedalus/build' + (S.kit === 'arm' ? '?kit=arm' : '');
   $('h-draft').style.display = KIT.draft ? 'block' : 'none';
   $('h-chapter').textContent = `${st.chapter} · Step ${st.n} of ${STEPS.length}${st.times === 2 ? ' · left and right' : ''}`;
   $('h-title').textContent = st.title;
