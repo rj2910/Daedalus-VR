@@ -8,7 +8,7 @@ It turns the build into a workshop you stand in, where two technicians, **Maya**
 
 Two robots:
 
-- **Streamlined humanoid**: all 44 steps of the [Daedalus build guide](https://rj2910.github.io/Daedalus/build), 203 parts, 637 screws.
+- **Streamlined humanoid**: all 47 steps of the [Daedalus build guide](https://rj2910.github.io/Daedalus/build), 261 parts, 704 screws.
 - **Tabletop arm**: 11 steps, 13 parts. *Draft order*: the arm has no official step guide yet, so the order is worked out from its parts and wiring list. The app says so on screen.
 
 What you see:
@@ -82,4 +82,4 @@ The app has no teleport or free walking. You stand at the build, and the right s
 
 ## Limits, the same as the build guide's
 
-No robot has been built from this guide yet. Fingers are shown in place only; cables, covers, battery straps and board screws are not drawn, so they are not in the steps. The finger idler pins and spools in the latest step list are not in the published 3D model yet, so they don't appear.
+No robot has been built from this guide yet. Fingers are shown in place only; how they are held and driven is still being designed. Wiring is not part of the steps yet: the power board, leg board, bus adapters, brake resistor and cable drum are fitted, but cables and plugs are not drawn, and the cable clips are fitted on the first robot. Belt tension and the tightening values still need the makers' figures.

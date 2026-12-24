@@ -1,18 +1,19 @@
 {
   "iwer": "2.10.0",
   "device": "Meta Quest 3, two Touch Plus controllers",
-  "daedalusCommit": "ff84247ca964089d0ffaad6cd1e859b649bbab5d",
+  "daedalusCommit": "1ba3c6683d8b9d5fc73558c81f3e57a446400802",
   "kits": [
     {
       "kit": "humanoid",
       "ok": true,
+      "retriedAfterStall": null,
       "checks": [
         {
           "name": "step data loaded",
           "pass": true,
           "detail": {
-            "app": 44,
-            "file": 44
+            "app": 47,
+            "file": 47
           }
         },
         {
@@ -47,7 +48,7 @@
           "detail": []
         },
         {
-          "name": "forward through all 44 steps with the right controller",
+          "name": "forward through all 47 steps with the right controller",
           "pass": true,
           "detail": []
         },
@@ -65,11 +66,24 @@
           }
         },
         {
-          "name": "right stick turns the robot",
+          "name": "right stick turns the robot at a steady rate, and stops on release",
           "pass": true,
           "detail": {
-            "yaw0": 0,
-            "yaw1": -0.4000000000000001
+            "frames": 8,
+            "rates": [
+              -1.6,
+              -1.6,
+              -1.6,
+              -1.6,
+              -1.6,
+              -1.6,
+              -1.6,
+              -1.6
+            ],
+            "expected": -1.6,
+            "total": -0.64,
+            "appTime": 0.4,
+            "stopsOnRelease": true
           }
         },
         {
@@ -110,14 +124,15 @@
       "screenshots": [
         "humanoid-step01-greeting.jpg",
         "humanoid-panel-pointing.jpg",
-        "humanoid-step23-midway.jpg",
-        "humanoid-step44-last.jpg",
+        "humanoid-step24-midway.jpg",
+        "humanoid-step47-last.jpg",
         "humanoid-closeup.jpg"
       ]
     },
     {
       "kit": "arm",
       "ok": true,
+      "retriedAfterStall": null,
       "checks": [
         {
           "name": "step data loaded",
@@ -177,11 +192,24 @@
           }
         },
         {
-          "name": "right stick turns the robot",
+          "name": "right stick turns the robot at a steady rate, and stops on release",
           "pass": true,
           "detail": {
-            "yaw0": 0,
-            "yaw1": -0.4800000000000001
+            "frames": 8,
+            "rates": [
+              -1.6,
+              -1.6,
+              -1.6,
+              -1.6,
+              -1.6,
+              -1.6,
+              -1.6,
+              -1.6
+            ],
+            "expected": -1.6,
+            "total": -0.64,
+            "appTime": 0.4,
+            "stopsOnRelease": true
           }
         },
         {

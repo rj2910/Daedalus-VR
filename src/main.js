@@ -20,7 +20,7 @@ const KITS = {
     chapters: ['Base', 'Shoulder', 'Arm', 'Gripper', 'Wiring'], short: ['Base', 'Shoulder', 'Arm', 'Gripper', 'Wiring'], draft: true },
 };
 const ROBOT_Z = -1.25;
-const BUILD = '20261222e';           // cache-buster: bump when assets change
+const BUILD = '20261223r2';           // cache-buster: bump when assets change
 const asset = u => u + (u.includes('?') ? '&' : '?') + 'v=' + BUILD;
 const SCREW_COLOR = new THREE.Color(0xff8a1f), SCREW_DARK = new THREE.Color(0x24272b);
 const TEAL = new THREE.Color(0x0aa0a4);
