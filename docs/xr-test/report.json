@@ -1,7 +1,7 @@
 {
   "iwer": "2.10.0",
   "device": "Meta Quest 3, two Touch Plus controllers",
-  "daedalusCommit": "1ba3c6683d8b9d5fc73558c81f3e57a446400802",
+  "daedalusCommit": "9506555f49a5b7463334a731323ac7cf8c7a96f6",
   "kits": [
     {
       "kit": "humanoid",
@@ -12,8 +12,8 @@
           "name": "step data loaded",
           "pass": true,
           "detail": {
-            "app": 47,
-            "file": 47
+            "app": 54,
+            "file": 54
           }
         },
         {
@@ -48,7 +48,7 @@
           "detail": []
         },
         {
-          "name": "forward through all 47 steps with the right controller",
+          "name": "forward through all 54 steps with the right controller",
           "pass": true,
           "detail": []
         },
@@ -124,8 +124,8 @@
       "screenshots": [
         "humanoid-step01-greeting.jpg",
         "humanoid-panel-pointing.jpg",
-        "humanoid-step24-midway.jpg",
-        "humanoid-step47-last.jpg",
+        "humanoid-step28-midway.jpg",
+        "humanoid-step54-last.jpg",
         "humanoid-closeup.jpg"
       ]
     },
@@ -258,6 +258,89 @@
     "driver": "undefined",
     "vrButton": "VR NOT SUPPORTED"
   },
+  "loadingCount": {
+    "ok": true,
+    "counts": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      43,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      56,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      100
+    ]
+  },
   "consoleErrorsAndWarnings": [
     "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
     "warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.",
@@ -266,13 +349,20 @@
     "warning: Could not find menu_pressed_min in the model",
     "warning: THREE.WebGLRenderer: Can't change size while VR device is presenting.",
     "warning: Could not find menu_pressed_min in the model",
-    "warning: THREE.WebGLRenderer: Can't change size while VR device is presenting.",
-    "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
-    "warning: THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.",
-    "warning: Could not find menu_pressed_min in the model",
-    "warning: THREE.WebGLRenderer: Can't change size while VR device is presenting.",
-    "warning: Could not find menu_pressed_min in the model",
     "warning: THREE.WebGLRenderer: Can't change size while VR device is presenting."
   ],
-  "ok": true
+  "ok": true,
+  "note": "humanoid and arm were run separately on this commit (the machine was busy); both runs include the live-page and loading-count checks",
+  "armRun": {
+    "live": {
+      "ok": true,
+      "iwerUrls": [],
+      "device": "undefined",
+      "driver": "undefined",
+      "vrButton": "VR NOT SUPPORTED"
+    },
+    "loadingCount": {
+      "ok": true
+    }
+  }
 }

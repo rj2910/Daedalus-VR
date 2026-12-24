@@ -755,7 +755,7 @@ function apply(prevT) {
   else if (!ca) statusText = t >= tl.total ? '✓ Step done' : 'Getting ready…';
   else if (ca.kind === 'talk') statusText = 'Maya and Grace introduce the build';
   else if (ca.kind === 'move') statusText = describe(st.moves[ca.mi], active);
-  else if (ca.kind === 'handwork') statusText = 'Maya works on the robot: ' + st.title.toLowerCase();
+  else if (ca.kind === 'handwork') statusText = 'Maya works on the robot: ' + st.title[0].toLowerCase() + st.title.slice(1);   // keep USB, CAN and the like
   else if (ca.kind === 'wait') statusText = 'Maya explains the step';
   else if (ca.kind === 'screw') statusText = `Driving the screws: ${screwsDone - totalScrewsBefore[si]} of ${st.scr.length}`;
   else if (ca.kind === 'cheer') statusText = 'The robot is complete!';
