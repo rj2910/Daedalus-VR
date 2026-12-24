@@ -10,11 +10,12 @@ import { readFile, mkdir, writeFile, rm, mkdtemp } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, extname, resolve, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
+import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 // Step data in this app was copied from this Daedalus commit; the run checks the app's text against it.
 // The re-sync PR that copies newer step data moves this pin.
-export const DAEDALUS_COMMIT = '1ba3c6683d8b9d5fc73558c81f3e57a446400802';
+export const DAEDALUS_COMMIT = '9506555f49a5b7463334a731323ac7cf8c7a96f6';
 const DAEDALUS_STEPS = `https://raw.githubusercontent.com/rj2910/Daedalus/${DAEDALUS_COMMIT}/portal/src/data/assembly.json`;
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -32,7 +33,13 @@ const server = createServer(async (req, res) => {
   const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   const f = resolve(root, '.' + (p.endsWith('/') ? p + 'index.html' : p));
   if (!f.startsWith(root)) { res.writeHead(403).end(); return; }
-  try { const b = await readFile(f); res.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream' }).end(b); }
+  try {
+    let b = await readFile(f); const h = { 'content-type': TYPES[extname(f)] || 'application/octet-stream' };
+    // like GitHub Pages: models go gzip-compressed, so Content-Length is the compressed size
+    if (extname(f) === '.glb') { b = gzipSync(b); h['content-encoding'] = 'gzip'; }
+    h['content-length'] = b.length;
+    res.writeHead(200, h).end(b);
+  }
   catch { res.writeHead(404).end(); }
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -80,6 +87,9 @@ let allOk = true;
 try {
   // the live page must never load the emulator
   console.log('=== live index.html ===');
+  const { identifier: loadWatch } = await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.__loadCounts = [];
+    new MutationObserver(() => { const m = (document.getElementById('loading') || {}).textContent?.match(/(\\d+)%/); if (m && +m[1] !== window.__loadCounts.at(-1)) window.__loadCounts.push(+m[1]); })
+      .observe(document, { subtree: true, childList: true, characterData: true });` });
   await cdp('Page.navigate', { url: base + 'index.html' });
   const live = await js(`const t0 = Date.now(); while (!(window.__app && window.__app.S.ready)) { if (Date.now() - t0 > 120000) throw new Error('app did not load'); await new Promise(r => setTimeout(r, 200)); }
     const urls = performance.getEntriesByType('resource').map(e => e.name).concat([...document.scripts].map(s => s.src));
@@ -87,6 +97,12 @@ try {
   const liveOk = live.iwerUrls.length === 0 && live.device === 'undefined' && live.driver === 'undefined';
   console.log(`${liveOk ? 'PASS' : 'FAIL'}  live index.html never loads IWER  ${JSON.stringify(live)}`);
   summary.live = { ok: liveOk, ...live }; allOk = allOk && liveOk;
+  // models served gzip-compressed (as on GitHub Pages): the loading count must climb to exactly 100 % and never past it
+  const counts = await js('return window.__loadCounts');
+  await cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier: loadWatch });
+  const countOk = counts.length > 1 && counts.at(-1) === 100 && Math.max(...counts) === 100 && counts.every((c, i) => i === 0 || c >= counts[i - 1]);
+  console.log(`${countOk ? 'PASS' : 'FAIL'}  loading count ends at 100 % with gzip-compressed models  ${JSON.stringify({ steps: counts.length, first: counts[0], max: Math.max(...counts), last: counts.at(-1) })}`);
+  summary.loadingCount = { ok: countOk, counts }; allOk = allOk && countOk;
   for (const kit of kits) {
     console.log(`\n=== ${kit} ===`);
     // Software rendering in headless Chrome now and then stops delivering XR frames (seen once in four local runs).

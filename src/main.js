@@ -20,7 +20,7 @@ const KITS = {
     chapters: ['Base', 'Shoulder', 'Arm', 'Gripper', 'Wiring'], short: ['Base', 'Shoulder', 'Arm', 'Gripper', 'Wiring'], draft: true },
 };
 const ROBOT_Z = -1.25;
-const BUILD = '20261223r2';           // cache-buster: bump when assets change
+const BUILD = '20261224r3';           // cache-buster: bump when assets change
 const asset = u => u + (u.includes('?') ? '&' : '?') + 'v=' + BUILD;
 const SCREW_COLOR = new THREE.Color(0xff8a1f), SCREW_DARK = new THREE.Color(0x24272b);
 const TEAL = new THREE.Color(0x0aa0a4);
@@ -106,7 +106,12 @@ sound.setScene(scene); sound.build = BUILD;
 // ---------------------------------------------------------------- load
 const loader = new GLTFLoader();
 const status = document.getElementById('loading');
-const loadGLB = (url, onp) => new Promise((res, rej) => loader.load(asset(url), res, e => { if (e.total && onp) onp(e.loaded / e.total); }, rej));
+// GitHub Pages sends models gzip-compressed: the progress total is then the compressed size while the bytes counted are
+// uncompressed, so the count ran past 100 %. assets/sizes.json (tools/make_sizes.mjs) has each model's real size.
+const SIZES = fetch(asset('assets/sizes.json')).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+const loadGLB = (url, onp) => SIZES.then(sizes => new Promise((res, rej) => loader.load(asset(url),
+  g => { if (onp) onp(1); res(g); },
+  e => { const total = sizes[url] || e.total; if (total && onp) onp(Math.min(1, e.loaded / total)); }, rej)));
 const progress = { a: 0, b: 0, r: 0 };
 const showProgress = () => { status.style.display = 'grid'; status.textContent = `Setting up the workshop… ${Math.round((progress.a + progress.b + progress.r) / 3 * 100)}%`; };
 Promise.all([
@@ -750,7 +755,7 @@ function apply(prevT) {
   else if (!ca) statusText = t >= tl.total ? '✓ Step done' : 'Getting ready…';
   else if (ca.kind === 'talk') statusText = 'Maya and Grace introduce the build';
   else if (ca.kind === 'move') statusText = describe(st.moves[ca.mi], active);
-  else if (ca.kind === 'handwork') statusText = 'Maya works on the robot: ' + st.title.toLowerCase();
+  else if (ca.kind === 'handwork') statusText = 'Maya works on the robot: ' + st.title[0].toLowerCase() + st.title.slice(1);   // keep USB, CAN and the like
   else if (ca.kind === 'wait') statusText = 'Maya explains the step';
   else if (ca.kind === 'screw') statusText = `Driving the screws: ${screwsDone - totalScrewsBefore[si]} of ${st.scr.length}`;
   else if (ca.kind === 'cheer') statusText = 'The robot is complete!';

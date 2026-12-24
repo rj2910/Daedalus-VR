@@ -8,7 +8,7 @@ It turns the build into a workshop you stand in, where two technicians, **Maya**
 
 Two robots:
 
-- **Streamlined humanoid**: all 47 steps of the [Daedalus build guide](https://rj2910.github.io/Daedalus/build), 261 parts, 704 screws.
+- **Streamlined humanoid**: all 54 steps of the [Daedalus build guide](https://rj2910.github.io/Daedalus/build), including its Wiring chapter: 307 parts, 720 screws.
 - **Tabletop arm**: 11 steps, 13 parts. *Draft order*: the arm has no official step guide yet, so the order is worked out from its parts and wiring list. The app says so on screen.
 
 What you see:
@@ -43,7 +43,7 @@ On a computer: drag to orbit, scroll to zoom, ← → for steps, space to play, 
 ## How it's made
 
 - Plain WebXR with [three.js](https://threejs.org) r188 (vendored in `vendor/three`, MIT licence). No build step: it's static files.
-- `assets/steps.json` is generated from the Daedalus repo: the step text and screws from `portal/src/data/assembly.json`, the order of parts and their directions from `tools/assembly/steps.py` and `guide.py`, and screw positions from `tools/assembly/screws.json`.
+- `assets/steps.json` is generated from the Daedalus repo: the step text and screws from `portal/src/data/assembly.json`, the order of parts and their directions from `tools/assembly/steps.py` and `guide.py`, and screw positions from `tools/assembly/screws.json`. After copying a new model, run `node tools/make_sizes.mjs` so the loading count knows its real size (GitHub Pages sends it compressed); the static check fails if you forget.
 - `assets/arm/steps.json` is the draft step list for the Tabletop arm; its model is the Daedalus `arm.glb`.
 - The technicians are [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) avatars (MIT licence, see `assets/people/LICENSE-Rocketbox.md`), converted to glTF with their animations retargeted in Blender (`tools/convert_avatar.py`). Arm reach is two-bone IK on top of the animation (`src/avatar.js`).
 - The voices are generated with [Kokoro TTS](https://github.com/hexgrad/kokoro) (Apache-2.0): voice `af_heart` for Maya and `bf_emma` for Grace.
@@ -76,10 +76,10 @@ node tools/check-xr-test.mjs        # static checks: the live page never loads I
 node tools/run-xr-test.mjs          # headless Chrome, both robots, ~7 min; report and headset screenshots in xr-test-output/
 ```
 
-It needs Node 22+ and Chrome, and no npm packages. GitHub Actions runs both on every pull request (`.github/workflows/xr-test.yml`). By hand: open http://localhost:8000/tools/xr-test.html, then run `await __xrTest.run({ kit: 'humanoid' })` in the console.
+It needs Node 22+ and Chrome, and no npm packages. GitHub Actions runs it on every pull request, one job per robot in parallel (`.github/workflows/xr-test.yml`). By hand: open http://localhost:8000/tools/xr-test.html, then run `await __xrTest.run({ kit: 'humanoid' })` in the console.
 
 The app has no teleport or free walking. You stand at the build, and the right stick turns the robot in front of you.
 
 ## Limits, the same as the build guide's
 
-No robot has been built from this guide yet. Fingers are shown in place only; how they are held and driven is still being designed. Wiring is not part of the steps yet: the power board, leg board, bus adapters, brake resistor and cable drum are fitted, but cables and plugs are not drawn, and the cable clips are fitted on the first robot. Belt tension and the tightening values still need the makers' figures.
+No robot has been built from this guide yet. Fingers are shown in place only; how they are held and driven is still being designed. Wiring follows the guide's Wiring chapter, one step per cable group: the 45 cable clips and the brake guard are drawn and go in place, but the cables and plugs themselves are not in the 3D model, so in those steps Maya and Grace work at the robot by hand while the narration says what to connect. Cable tension and slack are checked on the first robot. Belt tension and the tightening values still need checking on the bench: no maker publishes figures for these materials.
