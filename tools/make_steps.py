@@ -34,8 +34,9 @@ for si, (chapter, title, nms, view, text, check, times) in enumerate(STEPS):
     for nm in nms:
         while first(MOVES[k][1]) != nm: take(mv)       # moves added upstream after guide.py was written
         take(mv)
-    if si + 1 < len(STEPS):
-        while k < len(MOVES) and first(MOVES[k][1]) != STEPS[si + 1][2][0]: take(mv)
+    nxt = next((s[2][0] for s in STEPS[si + 1:] if s[2]), None)   # wiring-only steps move no parts
+    if nms or nxt is None:
+        while k < len(MOVES) and first(MOVES[k][1]) != nxt: take(mv)
     w = guide[si]
     out.append(dict(n=si + 1, chapter=chapter, title=title, text=text, check=check, times=times, view=view,
                     screws=w["screws"], note=w.get("note"), start=w["start"], moves=mv))

@@ -36,5 +36,9 @@ const text = iwer.toString('utf8');
 check('vendor/iwer/iwer.module.js has no imports (dependencies bundled)', !/^\s*import\s[^(]/m.test(text) && !/\bimport\(\s*['"]/.test(text));
 check('vendor/iwer/LICENSE present (MIT)', (await read('vendor/iwer/LICENSE')).startsWith('MIT License'));
 
+const { sizes } = await import('./make_sizes.mjs');
+const want = await sizes(), have = JSON.parse(await read('assets/sizes.json').catch(() => '{}'));
+check('assets/sizes.json lists every model at its real size (run tools/make_sizes.mjs)', JSON.stringify(want) === JSON.stringify(have), JSON.stringify({ want, have }));
+
 console.log(fails.length ? `\n${fails.length} check(s) failed` : '\nall static checks passed');
 process.exit(fails.length ? 1 : 0);
