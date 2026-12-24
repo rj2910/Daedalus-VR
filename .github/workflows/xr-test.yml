@@ -11,8 +11,20 @@ permissions:
   contents: read
 jobs:
   xr-test:
+    # one job per robot, in parallel. CI renders in software and its speed varies about twofold between runners:
+    # the humanoid (54 steps) took 16 min on one runner and 34 min on another with the same per-step work.
+    # Its 60-minute limit leaves room for a slow runner; the arm (11 steps) takes under 5 min.
+    name: xr-test (${{ matrix.kit }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - kit: humanoid
+            timeout: 60
+          - kit: arm
+            timeout: 20
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: ${{ matrix.timeout }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,11 +32,11 @@ jobs:
           node-version: 22
       - name: static checks (live page never loads IWER, vendored file matches its checksum)
         run: node tools/check-xr-test.mjs
-      - name: headset walkthrough, both robots
-        run: node tools/run-xr-test.mjs --chrome "$(command -v google-chrome || command -v google-chrome-stable)" --out xr-test-output
+      - name: headset walkthrough, ${{ matrix.kit }}
+        run: node tools/run-xr-test.mjs --kit ${{ matrix.kit }} --chrome "$(command -v google-chrome || command -v google-chrome-stable)" --out xr-test-output
       - name: keep the report and screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: xr-test-output
+          name: xr-test-output-${{ matrix.kit }}
           path: xr-test-output

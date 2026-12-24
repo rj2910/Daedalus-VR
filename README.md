@@ -76,7 +76,7 @@ node tools/check-xr-test.mjs        # static checks: the live page never loads I
 node tools/run-xr-test.mjs          # headless Chrome, both robots, ~7 min; report and headset screenshots in xr-test-output/
 ```
 
-It needs Node 22+ and Chrome, and no npm packages. GitHub Actions runs both on every pull request (`.github/workflows/xr-test.yml`). By hand: open http://localhost:8000/tools/xr-test.html, then run `await __xrTest.run({ kit: 'humanoid' })` in the console.
+It needs Node 22+ and Chrome, and no npm packages. GitHub Actions runs it on every pull request, one job per robot in parallel (`.github/workflows/xr-test.yml`). By hand: open http://localhost:8000/tools/xr-test.html, then run `await __xrTest.run({ kit: 'humanoid' })` in the console.
 
 The app has no teleport or free walking. You stand at the build, and the right stick turns the robot in front of you.
 
