@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 // Step data in this app was copied from this Daedalus commit; the run checks the app's text against it.
 // The re-sync PR that copies newer step data moves this pin.
-export const DAEDALUS_COMMIT = 'ff84247ca964089d0ffaad6cd1e859b649bbab5d';
+export const DAEDALUS_COMMIT = '1ba3c6683d8b9d5fc73558c81f3e57a446400802';
 const DAEDALUS_STEPS = `https://raw.githubusercontent.com/rj2910/Daedalus/${DAEDALUS_COMMIT}/portal/src/data/assembly.json`;
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
